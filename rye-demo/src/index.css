@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-rye-bg text-rye-text-primary font-body antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-semibold;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-rye-surface/80 backdrop-blur-xl border border-rye-border;
+  }
+  
+  .glass-card {
+    @apply glass rounded-2xl p-6 transition-all duration-300 hover:border-rye-border-light;
+  }
+  
+  .btn-primary {
+    @apply bg-rye-accent text-white px-5 py-2.5 rounded-lg font-medium transition-all 
+           hover:bg-blue-400 hover:scale-[1.02] active:scale-[0.98]
+           hover:shadow-[0_0_20px_rgba(79,158,248,0.3)] flex items-center gap-2;
+  }
+
+  .btn-secondary {
+    @apply bg-rye-surface-2 text-rye-text-primary border border-rye-border px-5 py-2.5 rounded-lg font-medium 
+           transition-all hover:bg-rye-border hover:border-rye-border-light flex items-center gap-2;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-rye-bg;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-rye-border-light rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-rye-text-muted;
+}

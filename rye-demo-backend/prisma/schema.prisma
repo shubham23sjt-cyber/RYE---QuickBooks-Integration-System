@@ -1,0 +1,51 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String    @id @default(uuid())
+  email     String    @unique
+  password  String
+  name      String?
+  companies Company[]
+  createdAt DateTime  @default(now())
+}
+
+model Company {
+  id          String    @id @default(uuid())
+  userId      String
+  user        User      @relation(fields: [userId], references: [id])
+  name        String
+  qboRealmId  String?   @unique
+  syncStatus  String    @default("PENDING")
+  syncJobs    SyncJob[]
+  createdAt   DateTime  @default(now())
+}
+
+model SyncJob {
+  id          String    @id @default(uuid())
+  companyId   String
+  company     Company   @relation(fields: [companyId], references: [id])
+  jobType     String    @default("FULL_SYNC")
+  status      String    // PENDING, RUNNING, COMPLETED, FAILED
+  step        String?
+  progress    Int       @default(0)
+  startedAt   DateTime  @default(now())
+  completedAt DateTime?
+}
+
+model QBOConnection {
+  id              String   @id @default(uuid())
+  companyId       String   @unique
+  realmId         String?
+  accessToken     String
+  refreshToken    String
+  tokenExpiresAt  DateTime
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
