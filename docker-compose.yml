@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./rye-demo-backend
+      dockerfile: Dockerfile
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./rye-demo-backend:/app
+      - /app/node_modules
+    environment:
+      - DATABASE_URL=file:/tmp/dev.db
+    env_file:
+      - ./rye-demo-backend/.env
+    command: sh -c "npx prisma db push && npm run start:dev"
+
+  frontend:
+    build:
+      context: ./rye-demo
+      dockerfile: Dockerfile
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./rye-demo:/app
+      - /app/node_modules
+    depends_on:
+      - backend

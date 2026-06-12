@@ -25,6 +25,20 @@
 
 [Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
 
+## Running with Docker (Recommended for Cross-Platform)
+
+You can build and start the entire stack (both frontend and backend) from the root workspace directory:
+
+```bash
+# Build and run backend & frontend together
+$ docker compose up --build
+
+# Stop the services
+$ docker compose down
+```
+
+## Local Development (Without Docker)
+
 ## Project setup
 
 ```bash

@@ -3,7 +3,7 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "sqlite"
   url      = env("DATABASE_URL")
 }
 
@@ -12,6 +12,7 @@ model User {
   email     String    @unique
   password  String
   name      String?
+  avatar    String?
   companies Company[]
   createdAt DateTime  @default(now())
 }
@@ -49,3 +50,107 @@ model QBOConnection {
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
 }
+
+model QBOCustomerCache {
+  id          String   @id @default(uuid())
+  companyId   String
+  qboId       String
+  displayName String
+  email       String?
+  phone       String?
+  companyName String?
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([companyId, qboId])
+}
+
+model QBOVendorCache {
+  id          String   @id @default(uuid())
+  companyId   String
+  qboId       String
+  displayName String
+  email       String?
+  phone       String?
+  companyName String?
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([companyId, qboId])
+}
+
+model QBOInvoiceCache {
+  id           String   @id @default(uuid())
+  companyId    String
+  qboId        String
+  customerId   String?
+  docNumber    String?
+  customerName String?
+  totalAmount  Float
+  balance      Float
+  status       String   // e.g. PAID, UNPAID, VOIDED, etc.
+  txnDate      DateTime
+  dueDate      DateTime
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@unique([companyId, qboId])
+}
+
+model QBOBillCache {
+  id          String   @id @default(uuid())
+  companyId   String
+  qboId       String
+  vendorId    String?
+  docNumber   String?
+  vendorName  String?
+  totalAmount Float
+  balance     Float
+  status      String   // e.g. PAID, UNPAID, etc.
+  txnDate     DateTime
+  dueDate     DateTime
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([companyId, qboId])
+}
+
+model QBOAccountCache {
+  id             String   @id @default(uuid())
+  companyId      String
+  qboId          String
+  name           String
+  accountType    String   // e.g. Bank, Expense, Income
+  currentBalance Float    @default(0)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@unique([companyId, qboId])
+}
+
+model QBOJournalEntryCache {
+  id          String                     @id @default(uuid())
+  companyId   String
+  qboId       String                     @unique
+  docNumber   String?
+  privateNote String?
+  txnDate     DateTime
+  createdAt   DateTime                   @default(now())
+  updatedAt   DateTime                   @updatedAt
+  lines       QBOJournalEntryLineCache[]
+
+  @@unique([companyId, qboId])
+}
+
+model QBOJournalEntryLineCache {
+  id             String               @id @default(uuid())
+  journalEntryId String
+  journalEntry   QBOJournalEntryCache @relation(fields: [journalEntryId], references: [id], onDelete: Cascade)
+  amount         Float
+  postingType    String               // Debit or Credit
+  accountRefId   String?
+  accountRefName String?
+}
+

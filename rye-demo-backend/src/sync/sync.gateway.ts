@@ -29,9 +29,23 @@ export class SyncGateway implements OnGatewayConnection, OnGatewayDisconnect {
   }
 
   broadcastComplete() {
-    this.server.emit('sync-complete', { 
+    this.server.emit('sync-complete', {
       message: 'Bidirectional sync finished successfully',
-      timestamp: new Date().toISOString() 
+      timestamp: new Date().toISOString(),
+    });
+  }
+
+  sendSystemLog(
+    action: string,
+    details: string,
+    type: 'info' | 'success' | 'warning' | 'error' = 'info',
+  ) {
+    this.server.emit('system-log', {
+      id: Date.now(),
+      timestamp: new Date().toISOString(),
+      action,
+      details,
+      type,
     });
   }
 }

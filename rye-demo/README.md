@@ -2,6 +2,30 @@
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
+## Running with Docker (Recommended for Cross-Platform)
+
+You can build and start the entire stack (both frontend and backend) from the root workspace directory:
+
+```bash
+# Build and run backend & frontend together
+$ docker compose up --build
+
+# Stop the services
+$ docker compose down
+```
+
+## Local Development (Without Docker)
+
+To run the frontend locally without containers:
+
+```bash
+# Install dependencies
+$ npm install
+
+# Start development server
+$ npm run dev
+```
+
 Currently, two official plugins are available:
 
 - [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
